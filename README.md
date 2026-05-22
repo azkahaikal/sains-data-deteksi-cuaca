@@ -1,6 +1,6 @@
 # 🌦️ Pemodelan Deteksi Cuaca — Data-Driven Approach
 
-> **Laporan Teknis Final — Mata Kuliah Sains Data**
+> **Mata Kuliah Sains Data**
 > Universitas Siliwangi 2026 | Kelompok 14 — Kelas D Informatika 2024
 
 ---
@@ -184,16 +184,3 @@ Dataset CSV → Preprocessing → Feature Engineering → Train/Test Split (80:2
 | 🇮🇩 Data Iklim BMKG | Visualisasi data iklim harian BMKG Indonesia |
 
 ---
-
-## 📚 Referensi
-
-- Breiman, L. (2001). *Random forests*. Machine Learning, 45(1), 5–32.
-- BMKG. (2024). *Data Iklim Harian Stasiun BMKG Indonesia*. https://dataonline.bmkg.go.id
-- Géron, A. (2019). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (2nd ed.). O'Reilly Media.
-- Pedregosa, F., et al. (2011). *Scikit-learn: Machine learning in Python*. JMLR, 12, 2825–2830.
-- Kaggle Inc. (2023). *Weather Classification Dataset*. https://www.kaggle.com
-
----
-
-> *Proyek ini dibuat sebagai bagian dari Laporan Teknis Final Mata Kuliah Sains Data,*
-> *Program Studi Informatika, Fakultas Teknik, Universitas Siliwangi 2026.*
