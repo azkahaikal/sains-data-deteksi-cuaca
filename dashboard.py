@@ -5,6 +5,8 @@ Kelompok 14 | Universitas Siliwangi 2026
 
 import warnings
 import random
+import os
+from pathlib import Path
 from datetime import datetime, timedelta
 
 import numpy as np
@@ -108,14 +110,22 @@ st.markdown("""
 # ─────────────────────────────────────────────────────────
 # KONFIGURASI PATH DATASET
 # ─────────────────────────────────────────────────────────
-import os
 
-# Sesuaikan DATA_DIR jika file CSV berada di lokasi berbeda
-DATA_DIR     = os.path.join(os.path.dirname(__file__), 'dataset')
-KAGGLE_CSV   = os.path.join(DATA_DIR, 'weather_classification_data-1.csv')
-CLIMATE_CSV  = os.path.join(DATA_DIR, 'climate_data-1.csv')
-STATION_CSV  = os.path.join(DATA_DIR, 'station_detail.csv')
-PROVINCE_CSV = os.path.join(DATA_DIR, 'province_detail-1.csv')
+# Deteksi path otomatis — kompatibel lokal & Streamlit Cloud
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / 'dataset'
+
+KAGGLE_CSV   = DATA_DIR / 'weather_classification_data-1.csv'
+CLIMATE_CSV  = DATA_DIR / 'climate_data-1.csv'
+STATION_CSV  = DATA_DIR / 'station_detail.csv'
+PROVINCE_CSV = DATA_DIR / 'province_detail-1.csv'
+
+# Validasi keberadaan file saat startup
+missing = [str(f) for f in [KAGGLE_CSV, CLIMATE_CSV, STATION_CSV, PROVINCE_CSV] if not f.exists()]
+if missing:
+    st.error("❌ File dataset tidak ditemukan:\n\n" + "\n".join(f"- `{f}`" for f in missing))
+    st.info("Pastikan folder `dataset/` berisi keempat file CSV dan sudah di-push ke GitHub.")
+    st.stop()
 
 
 @st.cache_data(show_spinner=False)
